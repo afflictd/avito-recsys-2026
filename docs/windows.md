@@ -28,6 +28,8 @@ $env:POLARS_MAX_THREADS = '2'
 Пик относится к процессу команды и его дочерним процессам, не ко всему компьютеру.
 Существующие каталоги запусков не перезаписываются. Данные и веса остаются в `runs/`.
 Синтетические метрики не оценивают качество на соревновании.
+Проверенные версии основных пакетов: requirements-windows-tested.txt;
+полный снимок окружения: docs/experiments/windows-environment-20261113.json.
 
 Тест символьных ссылок отдельно пропускается при Windows error 1314.
 Остальные проверки упаковки работают без Developer Mode/прав администратора.
@@ -91,3 +93,11 @@ AMP и два GPU. Метаданные явно задают private и `Nvidia
 - https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md
 - https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md
 - https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md
+
+## Результат настройки
+
+13.11.2026: 116 тестов, 115 прошли, один тест символьных ссылок пропущен.
+Все 18 CLI-этапов CPU smoke выполнены; максимальный наблюдаемый RSS — 333.6 MiB.
+Kaggle history-attention smoke v2 завершён на двух Tesla T4 с AMP/DataParallel;
+скачанный checkpoint успешно загружен для CPU-инференса и сабмита на 11
+синтетических кандидатах. Журнал: docs/experiments/2026-11-13-setup.md.

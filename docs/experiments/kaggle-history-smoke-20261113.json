@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-13",
+  "kernel": "slavapuzin/avito-history-attention-smoke",
+  "kernel_version": 2,
+  "status": "complete",
+  "is_private": true,
+  "synthetic": true,
+  "competition_quality_measured": false,
+  "notebook_source_revision": "73ed28a",
+  "bundle_revision": "0e3c119faffd8713a421bdbc7f0f4590140a8bcc",
+  "bundle_git_dirty": false,
+  "bundle_sha256": "c4121e9d8de20bee2e976544452630f3c43f852a2e90d16b00ba168199bec252",
+  "environment": {
+    "created_at_utc": "2026-11-13T17:15:30.398205+00:00",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "synthetic": true,
+    "competition_quality_measured": false,
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "model": "history-attention",
+    "stage": "smoke",
+    "data_root": "/kaggle/working/synthetic-competition",
+    "code_archive": "/kaggle/input/datasets/slavapuzin/avito-recsys-code/avito-recsys-2026.bundle",
+    "code_archive_sha256": "c4121e9d8de20bee2e976544452630f3c43f852a2e90d16b00ba168199bec252",
+    "versions": {
+      "avito-recsys-2026": "0.1.0",
+      "torch": "2.11.0+cu130",
+      "catboost": "1.2.10",
+      "numpy": "2.1.3",
+      "polars": "1.35.2",
+      "pyarrow": "23.0.1"
+    },
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "visible_gpu_count": 2,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "total_memory_bytes": 15636037632
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "total_memory_bytes": 15636037632
+      }
+    ],
+    "CUDA_VISIBLE_DEVICES": null
+  },
+  "run": {
+    "model": "history_attention",
+    "code_revision": null,
+    "elapsed_seconds": 3.1197895900000105,
+    "train_feeds": 6,
+    "train_rows": 36,
+    "val_feeds": 3,
+    "val_rows": 18,
+    "best_metrics": {
+      "ndcg": 0.7534453203220917,
+      "ndcg_at_10": 0.7534453203220917,
+      "ndcg_at_30": 0.7534453203220917,
+      "feeds": 3,
+      "rows": 18
+    },
+    "config": {
+      "epochs": 1,
+      "batch_size": 4,
+      "width": 64,
+      "heads": 4,
+      "dropout": 0.1,
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "max_history": 256,
+      "train_feeds": 64,
+      "val_feeds": 16,
+      "shuffle_buffer": 128,
+      "seed": 42,
+      "device": "cuda",
+      "amp": true,
+      "multi_gpu": true,
+      "selection_metric": "ndcg",
+      "grad_clip": 1.0
+    },
+    "device": "cuda",
+    "gpu_count": 2
+  },
+  "checkpoint_sha256": "3f7c95885d1edfb9c7d858f71fb4eca711ff6563a266afb0ccacf1f45959fd86",
+  "checkpoint_bytes": 267123,
+  "cpu_reload": {
+    "success": true,
+    "test_rows": 11,
+    "finite_scores": true,
+    "schema": {
+      "feed_id": "Int32",
+      "item_id": "Int32",
+      "score": "Float32"
+    },
+    "exact_sample_keys": true
+  }
+}
