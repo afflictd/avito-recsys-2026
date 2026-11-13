@@ -1,0 +1,19 @@
+{
+  "device": "cuda",
+  "epochs": 1,
+  "batch_size": 4,
+  "width": 64,
+  "layers": 2,
+  "heads": 4,
+  "dropout": 0.1,
+  "category_width": 8,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "train_feeds": 2000,
+  "val_feeds": 500,
+  "amp": true,
+  "data_parallel": false,
+  "num_workers": 0,
+  "selection_metric": "ndcg"
+}

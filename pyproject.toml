@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avito-recsys-2026"
+version = "0.1.0"
+description = "Reproducible ranking experiments for Avito ML Cup 2026"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "polars>=1.0,<3", "pyarrow>=15,<27"]
+
+[project.optional-dependencies]
+tabular = ["catboost>=1.2.7,<2"]
+neural = ["torch>=2.3,<3"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+avito-recsys = "avito_recsys.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

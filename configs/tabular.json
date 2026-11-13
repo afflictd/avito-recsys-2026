@@ -1,0 +1,16 @@
+{
+  "iterations": 1000,
+  "depth": 6,
+  "learning_rate": 0.08,
+  "l2_leaf_reg": 5.0,
+  "loss_function": "YetiRank",
+  "eval_metric": "NDCG:top=30;type=Base",
+  "task_type": "CPU",
+  "thread_count": 4,
+  "random_seed": 666,
+  "early_stopping_rounds": 50,
+  "verbose": 100,
+  "max_train_feeds": null,
+  "max_val_feeds": null,
+  "use_history": false
+}

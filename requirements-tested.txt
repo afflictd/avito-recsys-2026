@@ -1,0 +1,9 @@
+# Direct dependency snapshot from the tested Python 3.12 environment, 2026-11-13.
+# This is NOT a transitive dependency lock or a complete environment export.
+# Core + installed tabular/dev extras only. Optional torch was not installed/tested.
+# Install this direct snapshot with: python -m pip install -r requirements-tested.txt
+numpy==2.3.5
+polars==2.1.0
+pyarrow==26.0.1
+catboost==1.2.10
+pytest==9.2.0

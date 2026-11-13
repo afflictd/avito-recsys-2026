@@ -1,0 +1,19 @@
+{
+  "epochs": 5,
+  "batch_size": 4,
+  "width": 64,
+  "heads": 4,
+  "dropout": 0.1,
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "max_history": 256,
+  "train_feeds": null,
+  "val_feeds": null,
+  "shuffle_buffer": 128,
+  "seed": 42,
+  "device": "cuda",
+  "amp": true,
+  "multi_gpu": true,
+  "selection_metric": "ndcg",
+  "grad_clip": 1.0
+}
