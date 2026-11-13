@@ -1,0 +1,10 @@
+# Direct dependency snapshot tested on Windows 11 / Python 3.12.12, 2026-11-13.
+# Not a transitive lock. Full installed package list: docs/experiments/windows-environment-20261113.json
+# CPU torch separately: uv pip install --python .venv/Scripts/python.exe torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.4
+polars==2.1.0
+pyarrow==26.0.1
+catboost==1.2.10
+pytest==9.2.0
+kaggle==2.2.5
+psutil==7.2.2

@@ -43,9 +43,6 @@ class KaggleBundleTests(unittest.TestCase):
         ]
         for name in sensitive_names:
             self.write(name, "DO NOT PACKAGE")
-        external = Path(self.temporary.name) / "external.json"
-        external.write_text("external sensitive content")
-        (self.root / "configs" / "external.json").symlink_to(external)
         with patch.object(_BUILDER, "_git_provenance", return_value={"git_revision": "abc123", "git_dirty": True}):
             output = _BUILDER.build(self.root / "artifacts" / "bundle.zip", root=self.root)
         with ZipFile(output) as archive:
@@ -61,6 +58,19 @@ class KaggleBundleTests(unittest.TestCase):
                 content = archive.read(entry["path"])
                 self.assertEqual(entry["sha256"], hashlib.sha256(content).hexdigest())
                 self.assertEqual(entry["bytes"], len(content))
+
+    def test_symlinks_to_external_files_are_excluded(self):
+        external = Path(self.temporary.name) / "external.json"
+        external.write_text("external sensitive content")
+        try:
+            (self.root / "configs" / "external.json").symlink_to(external)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows requires Developer Mode or symlink privileges")
+            raise
+        output = _BUILDER.build(self.root / "bundle.zip", root=self.root)
+        with ZipFile(output) as archive:
+            self.assertNotIn("configs/external.json", archive.namelist())
 
     def test_output_never_overwrites_an_existing_file(self):
         output = self.root / "existing.zip"

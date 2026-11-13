@@ -1,0 +1,55 @@
+{
+  "source_url": "https://storage.yandexcloud.net/avitotech-mlcup-2026/competition.zip",
+  "source_etag": "\"d3288eba5c8598d86d984dc211832c84-1836\"",
+  "archive_bytes": 19246962474,
+  "created_at_utc": "2026-11-13T17:03:55.724473+00:00",
+  "synthetic": false,
+  "quality_measured": false,
+  "embedding_values_checked": false,
+  "splits": {
+    "train": {
+      "source_shard": "competition/train/impressions/part-00000-e3428b2d-e8b5-4109-8f1d-0bb6189ed749-c000.zstd.parquet",
+      "source_shard_bytes": 18930322,
+      "source_shard_feeds": 6132,
+      "checked_feeds": 8,
+      "checked_candidates": 833,
+      "timestamp_min": 1788726016,
+      "timestamp_max": 1789844864,
+      "embedding_shape": [
+        81557944,
+        128
+      ],
+      "schema_valid": true
+    },
+    "val": {
+      "source_shard": "competition/val/impressions/part-00000-b97f3a7d-a812-46c8-b086-324d0cb671b2-c000.zstd.parquet",
+      "source_shard_bytes": 650393,
+      "source_shard_feeds": 218,
+      "checked_feeds": 8,
+      "checked_candidates": 775,
+      "timestamp_min": 1790058880,
+      "timestamp_max": 1790254464,
+      "embedding_shape": [
+        2516711,
+        128
+      ],
+      "schema_valid": true
+    },
+    "test": {
+      "source_shard": "competition/test/impressions/part-00000-91a0162e-5e20-42a2-994f-eaeb4e2fda4b-c000.zstd.parquet",
+      "source_shard_bytes": 1386298,
+      "source_shard_feeds": 426,
+      "checked_feeds": 8,
+      "checked_candidates": 823,
+      "timestamp_min": 1790396032,
+      "timestamp_max": 1790713088,
+      "embedding_shape": [
+        4710948,
+        128
+      ],
+      "schema_valid": true
+    }
+  },
+  "http_transfer_bytes": 21065327,
+  "http_range_requests": 22
+}
