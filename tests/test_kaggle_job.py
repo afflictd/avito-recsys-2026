@@ -31,7 +31,7 @@ class KaggleJobTests(unittest.TestCase):
         self.assertEqual(metadata["dataset_sources"], ["exampleuser/avito-recsys-code"])
         notebook = json.loads((self.output / "kernel/kaggle_train.ipynb").read_text(encoding="utf-8"))
         self.assertIn("SYNTHETIC_SMOKE = True", "".join(notebook["cells"][1]["source"]))
-        self.assertTrue((self.output / "code-dataset/avito-recsys-2026.zip").is_file())
+        self.assertTrue((self.output / "code-dataset/avito-recsys-2026.bundle").is_file())
         for cell in notebook["cells"]:
             if cell["cell_type"] == "code":
                 compile("".join(cell["source"]), "kaggle-cell", "exec")

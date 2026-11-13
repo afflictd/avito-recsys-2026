@@ -41,7 +41,7 @@ def prepare(output, owner, *, data_source=None, data_subdir="competition",
     code_dir.mkdir()
     kernel_dir.mkdir()
     code_id = f"{owner}/avito-recsys-code"
-    build(code_dir / "avito-recsys-2026.zip", root=root)
+    build(code_dir / "avito-recsys-2026.bundle", root=root)
     metadata = {"title": "Avito Recsys Code", "id": code_id, "licenses": [{"name": "other"}]}
     (code_dir / "dataset-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     notebook = json.loads((root / "notebooks" / "kaggle_train.ipynb").read_text(encoding="utf-8"))

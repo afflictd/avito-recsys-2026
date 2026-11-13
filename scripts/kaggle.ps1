@@ -8,5 +8,10 @@ if (-not (Test-Path -LiteralPath $kaggleCli)) {
 }
 $env:PYTHONUTF8 = '1'
 $env:KAGGLE_CONFIG_DIR = Join-Path $projectRoot '.kaggle'
+for ($argumentIndex = 0; $argumentIndex -lt ($args.Count - 1); $argumentIndex++) {
+    if ($args[$argumentIndex] -in @('-p', '--path')) {
+        $args[$argumentIndex + 1] = [IO.Path]::GetFullPath($args[$argumentIndex + 1])
+    }
+}
 & $kaggleCli @args 2>&1 | Where-Object { "$_" -notmatch 'GET /\?code=' }
 exit $LASTEXITCODE
