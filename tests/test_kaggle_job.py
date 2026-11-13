@@ -56,6 +56,23 @@ class KaggleJobTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             JOB.prepare(self.output, "exampleuser")
 
+    def test_notebook_resolves_nested_input_mount_and_rejects_ambiguity(self):
+        JOB.prepare(self.output, "exampleuser")
+        notebook = json.loads((self.output / "kernel/kaggle_train.ipynb").read_text(encoding="utf-8"))
+        inputs = Path(self.temp.name) / "input"
+        bundle = inputs / "datasets/exampleuser/avito-recsys-code/avito-recsys-2026.bundle"
+        bundle.parent.mkdir(parents=True)
+        bundle.touch()
+        source = "".join(notebook["cells"][1]["source"]).replace('Path("/kaggle/input")', f'Path({str(inputs)!r})')
+        namespace = {}
+        exec(compile(source, "kaggle-parameters", "exec"), namespace)
+        self.assertEqual(namespace["CODE_ARCHIVE"], bundle.resolve())
+        other = inputs / "other/avito-recsys-2026.bundle"
+        other.parent.mkdir()
+        other.touch()
+        with self.assertRaises(FileNotFoundError):
+            exec(compile(source, "kaggle-parameters", "exec"), {})
+
 
 if __name__ == "__main__":
     unittest.main()
